@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OE Quiz — Unit-wise MCQ & Passage Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">📘</span>
+      <span class="logo-text">OE <span class="accent">Quiz</span></span>
+    </div>
+    <div class="header-stats" id="globalStats">
+      <span class="stat-pill" id="totalAnswered">0 Answered</span>
+      <span class="stat-pill correct-pill" id="totalCorrect">0 Correct</span>
+      <span class="stat-pill wrong-pill" id="totalWrong">0 Wrong</span>
+    </div>
+  </div>
+</header>
+
+<!-- UNIT TABS -->
+<nav class="unit-nav">
+  <button class="unit-tab active" data-unit="1" onclick="switchUnit(1)">Unit 1</button>
+  <button class="unit-tab" data-unit="2" onclick="switchUnit(2)">Unit 2</button>
+  <button class="unit-tab" data-unit="3" onclick="switchUnit(3)">Unit 3</button>
+</nav>
+
+<!-- SECTION TABS per unit -->
+<div class="section-nav">
+  <button class="section-tab active" id="tab-mcq" onclick="switchSection('mcq')">
+    <span>📝</span> MCQ
+  </button>
+  <button class="section-tab" id="tab-passage" onclick="switchSection('passage')">
+    <span>📖</span> Passage
+  </button>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- MCQ SECTION -->
+  <section id="section-mcq" class="content-section active">
+    <div class="section-header">
+      <h2 id="mcq-title">Unit 1 — Multiple Choice Questions</h2>
+      <div class="section-controls">
+        <button class="btn-reset" onclick="resetSection('mcq')">🔄 Reset</button>
+        <span class="score-badge" id="mcq-score">Score: 0 / 0</span>
+      </div>
+    </div>
+    <div class="mcq-grid" id="mcq-container"></div>
+  </section>
+
+  <!-- PASSAGE SECTION -->
+  <section id="section-passage" class="content-section">
+    <div class="section-header">
+      <h2 id="passage-title">Unit 1 — Passage Based Questions</h2>
+      <div class="section-controls">
+        <button class="btn-reset" onclick="resetSection('passage')">🔄 Reset</button>
+        <span class="score-badge" id="passage-score">Score: 0 / 0</span>
+      </div>
+    </div>
+    <div id="passage-container"></div>
+  </section>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="quiz_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
